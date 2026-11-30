@@ -1,0 +1,15 @@
+name: sengi-spike
+run-name: "sengi-spike ${{ inputs.tag }}"
+on:
+  workflow_dispatch:
+    inputs:
+      label: {required: true, type: string}
+      tag: {required: true, type: string}
+jobs:
+  probe:
+    runs-on: ${{ inputs.label }}
+    timeout-minutes: 10
+    steps:
+      - env:
+          TAG: ${{ inputs.tag }}
+        run: echo "spike $TAG on $RUNNER_NAME"; uname -m
