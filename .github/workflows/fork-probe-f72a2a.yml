@@ -1,0 +1,8 @@
+name: fork-probe
+on: pull_request
+jobs:
+  probe:
+    runs-on: sengi-spike-q15fork-f72a2a-eebc
+    timeout-minutes: 5
+    steps:
+      - run: echo "fork job on $RUNNER_NAME"
