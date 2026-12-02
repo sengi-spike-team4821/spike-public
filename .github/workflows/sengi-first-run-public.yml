@@ -1,0 +1,7 @@
+name: sengi-first-run-public
+on: workflow_dispatch
+jobs:
+  public:
+    runs-on: sengi-basic-2-ubuntu-2404
+    steps:
+      - run: echo "nproc=$(nproc) priority=${SENGI_RUNNER_PRIORITY:-<unset>}"
